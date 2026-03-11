@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Data science portfolio by AbdelRahman Shahwan & Omar El Borollosy. Machine learning, data visualization, and predictive analytics.">
+    <title>Data Science by AbdelRahman & Omar</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-ds">DS</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
+                <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+                <li class="nav-item"><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="cta-small">Open to Internships</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <canvas id="particle-canvas" class="particle-bg"></canvas>
+        
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1 class="hero-title">
+                    Data Science by<br>
+                    <span class="gradient-text">AbdelRahman & Omar</span>
+                </h1>
+                <p class="hero-slogan">We don't just analyze data — we make it speak.</p>
+                
+                <div class="terminal-container">
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <span class="terminal-dot red"></span>
+                            <span class="terminal-dot yellow"></span>
+                            <span class="terminal-dot green"></span>
+                        </div>
+                        <div class="terminal-content">
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span>
+                                <span class="terminal-command" id="typing-effect"></span>
+                                <span class="terminal-cursor"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="scrollTo('#projects')">Explore Projects →</button>
+                    <button class="btn btn-secondary" onclick="scrollTo('#dashboard')">Live Dashboard</button>
+                    <button class="btn btn-tertiary" onclick="scrollTo('#contact')">Contact Us</button>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="chart-container-hero">
+                    <canvas id="training-chart"></canvas>
+                </div>
+                <div class="kpi-metrics">
+                    <div class="kpi-item">
+                        <span class="kpi-label">F1 Score</span>
+                        <span class="kpi-value">94.2%</span>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-label">Projects</span>
+                        <span class="kpi-value">3</span>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-label">Accuracy</span>
+                        <span class="kpi-value">92%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about">
+        <div class="section-header">
+            <h2 class="section-title">The Team</h2>
+            <p class="section-subtitle">Meet the minds behind the data</p>
+        </div>
+
+        <div class="team-cards">
+            <article class="team-card cyan-border">
+                <div class="card-header">
+                    <h3>AbdelRahman Shahwan</h3>
+                    <span class="role-badge">ML Engineer</span>
+                </div>
+                <p class="team-bio">
+                    Specialized in machine learning, natural language processing, and predictive modeling. Passionate about turning complex datasets into actionable insights using Python and TensorFlow.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">TensorFlow</span>
+                    <span class="tech-tag">NLP</span>
+                    <span class="tech-tag">Scikit-learn</span>
+                </div>
+                <div class="code-block">
+                    <code class="code-line"><span class="code-keyword">model</span> = <span class="code-method">Pipeline</span>([sentiment, accuracy])</code>
+                </div>
+            </article>
+
+            <article class="team-card violet-border">
+                <div class="card-header">
+                    <h3>Omar El Borollosy</h3>
+                    <span class="role-badge">Data Scientist</span>
+                </div>
+                <p class="team-bio">
+                    Expert in data visualization, statistical analysis, and building interactive dashboards. Creates compelling narratives from data using modern visualization tools and techniques.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Plotly</span>
+                    <span class="tech-tag">Statistics</span>
+                    <span class="tech-tag">XGBoost</span>
+                </div>
+                <div class="code-block">
+                    <code class="code-line"><span class="code-keyword">viz</span> = <span class="code-method">Dashboard</span>([data, style])</code>
+                </div>
+            </article>
+        </div>
+
+        <div class="about-footer">
+            <p><strong>Location:</strong> Horizon Tech Hub, Cairo, Egypt</p>
+            <p><strong>Year:</strong> 2025</p>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="skills">
+        <div class="section-header">
+            <h2 class="section-title">Technical Skills</h2>
+            <p class="section-subtitle">What we're expert in</p>
+        </div>
+
+        <div class="skills-container">
+            <div class="skills-chart-wrapper">
+                <canvas id="radar-chart"></canvas>
+            </div>
+
+            <div class="skills-bars">
+                <div class="skill-bar-item">
+                    <div class="skill-label">Python Programming</div>
+                    <div class="skill-bar-background">
+                        <div class="skill-bar-fill" style="width: 95%; background: linear-gradient(90deg, #ff006e, #ff3e7d);">
+                            <span class="skill-percentage">95%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-bar-item">
+                    <div class="skill-label">Machine Learning</div>
+                    <div class="skill-bar-background">
+                        <div class="skill-bar-fill" style="width: 90%; background: linear-gradient(90deg, #ffbe0b, #ffd700);">
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-bar-item">
+                    <div class="skill-label">Data Visualization</div>
+                    <div class="skill-bar-background">
+                        <div class="skill-bar-fill" style="width: 92%; background: linear-gradient(90deg, #00b4d8, #00d9ff);">
+                            <span class="skill-percentage">92%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-bar-item">
+                    <div class="skill-label">Statistical Analysis</div>
+                    <div class="skill-bar-background">
+                        <div class="skill-bar-fill" style="width: 88%; background: linear-gradient(90deg, #06ffa5, #00ff88);">
+                            <span class="skill-percentage">88%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-bar-item">
+                    <div class="skill-label">Deep Learning</div>
+                    <div class="skill-bar-background">
+                        <div class="skill-bar-fill" style="width: 85%; background: linear-gradient(90deg, #b500ff, #d800ff);">
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-bar-item">
+                    <div class="skill-label">SQL & Databases</div>
+                    <div class="skill-bar-background">
+                        <div class="skill-bar-fill" style="width: 87%; background: linear-gradient(90deg, #ff006e, #ff1744);">
+                            <span class="skill-percentage">87%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-bar-item">
+                    <div class="skill-label">Web Development</div>
+                    <div class="skill-bar-background">
+                        <div class="skill-bar-fill" style="width: 80%; background: linear-gradient(90deg, #00ff88, #06ffa5);">
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="projects">
+        <div class="section-header">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Real datasets. Real results. Real impact.</p>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <article class="project-card">
+                <div class="project-header cyan-gradient">
+                    <h3>Sentiment Engine</h3>
+                    <span class="project-tag">NLP</span>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">
+                        Multi-class sentiment analysis on real social media data. Trained on 10,000+ labeled tweets to classify emotions with high precision.
+                    </p>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Accuracy</span>
+                            <span class="metric-value">94.2%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">F1 Score</span>
+                            <span class="metric-value">0.942</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Dataset</span>
+                            <span class="metric-value">10K+ tweets</span>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-badge">TensorFlow</span>
+                        <span class="tech-badge">NLTK</span>
+                        <span class="tech-badge">Python</span>
+                    </div>
+                    <canvas id="project-chart-1" class="project-mini-chart"></canvas>
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card">
+                <div class="project-header violet-gradient">
+                    <h3>Climate Dashboard</h3>
+                    <span class="project-tag">Forecasting</span>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">
+                        Time-series forecasting model predicting monthly climate patterns. Interactive Plotly dashboard for real-time visualization and trend analysis.
+                    </p>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <span class="metric-label">RMSE</span>
+                            <span class="metric-value">0.28</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Coverage</span>
+                            <span class="metric-value">24 months</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">R² Score</span>
+                            <span class="metric-value">0.94</span>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-badge">XGBoost</span>
+                        <span class="tech-badge">Plotly</span>
+                        <span class="tech-badge">Pandas</span>
+                    </div>
+                    <canvas id="project-chart-2" class="project-mini-chart"></canvas>
+                </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-card">
+                <div class="project-header gold-gradient">
+                    <h3>Student Predictor</h3>
+                    <span class="project-tag">Classification</span>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">
+                        Predictive model identifying at-risk students using academic and behavioral features. Helps educators intervene early with personalized support.
+                    </p>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Accuracy</span>
+                            <span class="metric-value">92%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Recall</span>
+                            <span class="metric-value">0.89</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Students</span>
+                            <span class="metric-value">5K+</span>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-badge">Scikit-learn</span>
+                        <span class="tech-badge">Feature Engineering</span>
+                        <span class="tech-badge">Python</span>
+                    </div>
+                    <canvas id="project-chart-3" class="project-mini-chart"></canvas>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard" class="dashboard">
+        <div class="section-header">
+            <h2 class="section-title">Live Analytics</h2>
+            <p class="section-subtitle">Portfolio performance metrics</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <h4 class="kpi-name">Total Projects</h4>
+                </div>
+                <div class="kpi-value-large">
+                    <span class="counter" data-target="3">0</span>
+                </div>
+                <p class="kpi-label-small">Completed & Deployed</p>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <h4 class="kpi-name">Avg Accuracy</h4>
+                </div>
+                <div class="kpi-value-large">
+                    <span class="counter" data-target="93">0</span><span class="counter-percent">%</span>
+                </div>
+                <p class="kpi-label-small">Across all models</p>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <h4 class="kpi-name">Data Points</h4>
+                </div>
+                <div class="kpi-value-large">
+                    <span class="counter-k" data-target="25">0</span><span class="counter-suffix">K+</span>
+                </div>
+                <p class="kpi-label-small">Analyzed & visualized</p>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <h4 class="kpi-name">Best F1 Score</h4>
+                </div>
+                <div class="kpi-value-large">
+                    <span class="counter" data-target="94">0</span><span class="counter-percent">.2%</span>
+                </div>
+                <p class="kpi-label-small">Sentiment Analysis</p>
+            </div>
+        </div>
+
+        <div class="dashboard-charts">
+            <div class="chart-card">
+                <h3>Accuracy Over Time</h3>
+                <canvas id="accuracy-chart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Skill Distribution</h3>
+                <canvas id="skill-doughnut"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact">
+        <div class="section-header">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Let's collaborate on your next data project</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>AbdelRahman Shahwan</h3>
+                <div class="contact-links">
+                    <a href="mailto:abdelrahman@example.com" class="contact-link" target="_blank">
+                        <span class="link-icon">📧</span> Email
+                    </a>
+                    <a href="https://github.com/abdelrahman-shahwan" class="contact-link" target="_blank">
+                        <span class="link-icon">💻</span> GitHub
+                    </a>
+                    <a href="https://linkedin.com/in/abdelrahman-shahwan" class="contact-link" target="_blank">
+                        <span class="link-icon">💼</span> LinkedIn
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-info">
+                <h3>Omar El Borollosy</h3>
+                <div class="contact-links">
+                    <a href="mailto:omar@example.com" class="contact-link" target="_blank">
+                        <span class="link-icon">📧</span> Email
+                    </a>
+                    <a href="https://github.com/omar-elborollosy" class="contact-link" target="_blank">
+                        <span class="link-icon">💻</span> GitHub
+                    </a>
+                    <a href="https://linkedin.com/in/omar-elborollosy" class="contact-link" target="_blank">
+                        <span class="link-icon">💼</span> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <form class="contact-form">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic" required>
+                    <option value="">-- Select a topic --</option>
+                    <option value="collaboration">Collaboration</option>
+                    <option value="internship">Internship Opportunity</option>
+                    <option value="mentorship">Mentorship</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>AbdelRahman Shahwan & Omar El Borollosy · Horizon Tech Hub · Cairo, EG · 2025</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
